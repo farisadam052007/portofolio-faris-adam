@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kas Kelas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+
+    <header class="top">
+        <div>
+            <h1>Kas Kelas</h1>
+            <p class="sub">Catat uang kas, lihat siapa yang sudah bayar.</p>
+        </div>
+        <label class="field">Bulan
+            <input type="month" id="bulan">
+        </label>
+    </header>
+
+    <section class="summary" aria-label="Ringkasan">
+        <div class="card saldo"><span>Saldo total</span><strong id="saldo">Rp0</strong></div>
+        <div class="card"><span>Pemasukan bulan ini</span><strong id="masuk" class="in">Rp0</strong></div>
+        <div class="card"><span>Pengeluaran bulan ini</span><strong id="keluar" class="out">Rp0</strong></div>
+    </section>
+
+    <div class="grid">
+
+        <section class="panel">
+            <h2>Transaksi</h2>
+            <form id="form-tx" class="form">
+                <label class="field">Tanggal <input type="date" id="tx-tanggal" required></label>
+                <label class="field">Jenis
+                    <select id="tx-jenis">
+                        <option value="masuk">Pemasukan</option>
+                        <option value="keluar">Pengeluaran</option>
+                    </select>
+                </label>
+                <label class="field">Jumlah (Rp) <input type="number" id="tx-jumlah" min="1" required></label>
+                <label class="field wide">Keterangan <input type="text" id="tx-ket" placeholder="Contoh: beli spidol" required></label>
+                <button class="btn" type="submit">Simpan transaksi</button>
+            </form>
+
+            <div class="bar">
+                <span id="tx-count"></span>
+                <button class="btn btn-ghost" id="export" type="button">Unduh CSV</button>
+            </div>
+            <ul id="tx-list" class="list"></ul>
+        </section>
+
+        <section class="panel">
+            <h2>Iuran anggota</h2>
+            <form id="form-member" class="form">
+                <label class="field wide">Nama anggota <input type="text" id="m-nama" required></label>
+                <button class="btn" type="submit">Tambah anggota</button>
+            </form>
+            <label class="field iuran">Iuran per bulan (Rp)
+                <input type="number" id="iuran" min="0">
+            </label>
+            <p class="bar"><span id="m-count"></span></p>
+            <ul id="m-list" class="list"></ul>
+        </section>
+
+    </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
